@@ -27,3 +27,5 @@ jobs:
           mergeApiKey: ${{ secrets.APPLITOOLS_MERGE_KEY }}   # main builds retry baseline merges that failed
           workingDirectory: jenkins-eyes
           run: ../mvnw -B test
+          designers: qa-not-a-designer@example.com   # DR3: someone other than the reviewer
+          hideReviewers: true

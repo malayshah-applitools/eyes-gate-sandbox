@@ -24,4 +24,5 @@ jobs:
           readApiKey: ${{ secrets.APPLITOOLS_READ_KEY }}
           pullRequest: ${{ inputs.pr }}
           # Same design review settings as the test workflow:
-          # designers: you@example.com
+          designers: qa-not-a-designer@example.com   # DR3: someone other than the reviewer
+          hideReviewers: true
