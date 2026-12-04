@@ -1,0 +1,14 @@
+name: Applitools setup check
+on: workflow_dispatch
+permissions: {pull-requests: read}
+jobs:
+  doctor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: applitools/eyes-github-action@1c4fd50a031096d8a92d11698842c07db7c62a60
+        with:
+          mode: doctor
+          apiKey: ${{ secrets.APPLITOOLS_API_KEY }}
+          readApiKey: ${{ secrets.APPLITOOLS_READ_KEY }}
+          mergeApiKey: ${{ secrets.APPLITOOLS_MERGE_KEY }}
+          # designers: you@example.com    # as in the test workflow

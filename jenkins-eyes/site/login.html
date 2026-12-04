@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<!-- Static copy of the saucedemo.com login page (scripts removed), for jenkins-eyes. Change it in a pull request to see the Applitools checks react. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Swag Labs</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=DM+Sans:wght@400;500">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="root">
+    <div class="login_container">
+      <div class="login_logo">Swag Lab</div>
+      <div class="login_wrapper" data-test="login-container" role="main">
+        <div class="login_wrapper-inner">
+          <div id="login_button_container" class="form_column">
+            <div class="login-box">
+              <form aria-label="Login">
+                <div class="form_group"><input class="input_error form_input" placeholder="Username" aria-label="Username" data-test="username" id="user-name" type="text" value="" name="user-name"></div>
+                <div class="form_group"><input class="input_error form_input" placeholder="Password" aria-label="Password" data-test="password" id="password" type="password" value="" name="password"></div>
+                <div class="error-message-container"></div>
+                <input class="submit-button btn_action" data-test="login-button" id="login-button" type="submit" value="Login" name="login-button">
+              </form>
+            </div>
+          </div>
+        </div>
+        <div class="login_credentials_wrap" data-test="login-credentials-container">
+          <div class="login_credentials_wrap-inner">
+            <div id="login_credentials" class="login_credentials" data-test="login-credentials"><h4>Accepted usernames are:</h4>standard_user<br>locked_out_user<br>problem_user<br>performance_glitch_user<br>error_user<br>visual_user<br></div>
+            <div class="login_password" data-test="login-password"><h4>Password for everyone:</h4>secret_sauce</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

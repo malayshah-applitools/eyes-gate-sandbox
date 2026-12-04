@@ -1,0 +1,23 @@
+// The Applitools Jenkins plugin trial (see README.md): a Multibranch Pipeline job, Script Path jenkins-eyes/Jenkinsfile.
+// The applitools block hands the tests the Eyes key, batch and branch (APPLITOOLS_* variables), then reports the
+// results on the pull request as checks. Inside it, the tests don't fail on visual differences: the plugin judges them.
+pipeline {
+  agent any
+  stages {
+    stage('Visual tests') {
+      steps {
+        // expectApps: the check fails if this Eyes app reports nothing, for example when Chrome didn't start.
+        applitools(expectApps: ['Swag Labs (Selenium Jenkins)']) {
+          dir('jenkins-eyes') {
+            sh '../mvnw -B test'
+          }
+        }
+      }
+    }
+  }
+  post {
+    always {
+      junit allowEmptyResults: true, testResults: 'jenkins-eyes/target/surefire-reports/TEST-*.xml'
+    }
+  }
+}

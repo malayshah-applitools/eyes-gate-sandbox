@@ -1,0 +1,27 @@
+name: Applitools refresh
+on:
+  schedule:
+    - cron: '7-59/10 * * * 1-5'   # every 10 min on weekdays, off the top of the hour
+  workflow_dispatch:
+    inputs:
+      pr: {description: 'Pull request number (empty: every open PR)', required: false}
+  # _target: runs this file as it is on the main branch, with secrets. Safe because it never checks out the PR's code.
+  pull_request_target:
+    types: [labeled, unlabeled]
+
+permissions:
+  checks: write
+  pull-requests: read
+
+jobs:
+  refresh:
+    if: github.event_name != 'pull_request_target' || github.event.label.name == 'design-review'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: applitools/eyes-github-action@1c4fd50a031096d8a92d11698842c07db7c62a60
+        with:
+          mode: refresh
+          readApiKey: ${{ secrets.APPLITOOLS_READ_KEY }}
+          pullRequest: ${{ inputs.pr }}
+          # Same design review settings as the test workflow:
+          # designers: you@example.com

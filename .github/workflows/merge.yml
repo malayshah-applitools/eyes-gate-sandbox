@@ -1,0 +1,21 @@
+name: Applitools baseline merge
+on:
+  pull_request_target:     # never checks out the PR's code
+    types: [closed]
+
+permissions:
+  checks: write
+  pull-requests: write     # comment on and label the PR when its baselines can't be merged
+
+# One merge at a time into each branch.
+concurrency: applitools-merge-${{ github.event.pull_request.base.ref }}
+
+jobs:
+  merge:
+    if: github.event.pull_request.merged == true   # closed without merging: nothing to do
+    runs-on: ubuntu-latest
+    steps:
+      - uses: applitools/eyes-github-action@1c4fd50a031096d8a92d11698842c07db7c62a60
+        with:
+          mode: merge
+          mergeApiKey: ${{ secrets.APPLITOOLS_MERGE_KEY }}

@@ -1,0 +1,29 @@
+name: Visual tests
+on:
+  pull_request:
+  push:
+    branches: [main]     # keeps main's baselines current, and retries baseline merges into it
+
+permissions:
+  contents: read
+  checks: write          # post the checks
+  pull-requests: write   # read labels; on main, clear a PR's alert once its baselines merge
+
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      # Pinned to the commit under test (no release is published yet).
+      - uses: applitools/eyes-github-action@1c4fd50a031096d8a92d11698842c07db7c62a60
+        with:
+          apiKey: ${{ secrets.APPLITOOLS_API_KEY }}
+          readApiKey: ${{ secrets.APPLITOOLS_READ_KEY }}
+          mergeApiKey: ${{ secrets.APPLITOOLS_MERGE_KEY }}   # main builds retry baseline merges that failed
+          workingDirectory: jenkins-eyes
+          run: ../mvnw -B test
