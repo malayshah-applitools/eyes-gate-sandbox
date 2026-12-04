@@ -47,3 +47,5 @@ class LoginPageTest {
     ((JavascriptExecutor) driver).executeAsyncScript("document.fonts.ready.then(arguments[arguments.length - 1])");
   }
 }
+
+this line is not Java
