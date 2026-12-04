@@ -23,6 +23,8 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
+      - name: Control - plain run step, same variable names
+        run: env | cut -d= -f1 | grep -E '^(INPUT_|ACTIONS_|GITHUB_TOKEN$|GH_TOKEN$)' | sort || echo "(none)"
       # Pinned to the commit under test (no release is published yet).
       - uses: applitools/eyes-github-action@1c4fd50a031096d8a92d11698842c07db7c62a60
         with:
