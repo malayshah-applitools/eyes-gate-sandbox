@@ -12,6 +12,10 @@ permissions:
 jobs:
   visual:
     runs-on: ubuntu-latest
+    env:   # R10: values a team may already set; does the action replace them?
+      APPLITOOLS_BATCH_ID: user-set-batch-id
+      APPLITOOLS_BATCH_NAME: user-set-batch-name
+      APPLITOOLS_BRANCH_NAME: user/set-branch
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5
@@ -26,4 +30,10 @@ jobs:
           readApiKey: ${{ secrets.APPLITOOLS_READ_KEY }}
           mergeApiKey: ${{ secrets.APPLITOOLS_MERGE_KEY }}   # main builds retry baseline merges that failed
           workingDirectory: jenkins-eyes
-          run: ../mvnw -B test
+          run: |
+            echo "--- R10: values the test command sees (none of these are secret) ---"
+            for v in APPLITOOLS_BATCH_ID APPLITOOLS_BATCH_NAME APPLITOOLS_BRANCH_NAME APPLITOOLS_PARENT_BRANCH_NAME APPLITOOLS_SERVER_URL APPLITOOLS_GATE_MANAGED APPLITOOLS_JENKINS_MANAGED APPLITOOLS_DONT_CLOSE_BATCHES APPLITOOLS_EXITCODE; do echo "$v=${!v}"; done
+            echo "APPLITOOLS_API_KEY set: $([ -n "$APPLITOOLS_API_KEY" ] && echo yes || echo no)"
+            echo "--- R11: sensitive-looking variable NAMES present (values never printed) ---"
+            env | cut -d= -f1 | grep -E '^(INPUT_|ACTIONS_|GITHUB_TOKEN$|GH_TOKEN$)' | sort || echo "(none)"
+            ../mvnw -B test
