@@ -17,3 +17,5 @@ export APPLITOOLS_API_KEY=...            # your run key
 export APPLITOOLS_BRANCH=$USER/local     # keeps local baselines off the branches the PRs use
 ../mvnw -B test
 ```
+
+QA: R2, a pull request with no visual change.
