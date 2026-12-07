@@ -26,6 +26,8 @@ jobs:
           readApiKey: ${{ secrets.APPLITOOLS_READ_KEY }}
           mergeApiKey: ${{ secrets.APPLITOOLS_MERGE_KEY }}   # main builds retry baseline merges that failed
           workingDirectory: jenkins-eyes
-          run: ../mvnw -B test
+          run: |
+            if [ "${{ vars.QA_BREAK }}" = "1" ]; then echo "QA_BREAK is set: failing before the tests run"; exit 1; fi
+            ../mvnw -B test
           designers: qa-not-a-designer@example.com   # DR3: someone other than the reviewer
           hideReviewers: true
